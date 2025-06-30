@@ -6,7 +6,7 @@
 
 * For management within a collective that goes beyond a simple intranet, it may be necessary to set up an authentication layer. Setting up such a layer can be done independently of the Maggot tool, i.e. without modifying its code. However, its configuration may need to be adapted very slightly. The proposed implementation can serve as a basis for a larger configuration.
 
-* See the [Wiki page](https://github.com/djacob65/maggot-sso/wiki/Single-Sign-On) for more details
+* See the [Wiki page](https://github.com/djacob65/maggot-sso/wiki) for more details
 
 <br>
 
@@ -41,7 +41,7 @@ postgres-image    latest        5f01f1db17f8     11 days ago      431MB
 
 <br>
 
-## configuration
+## Configuration
 
 * You need to edit the [run](run) file, then adapt parameters, especially the following ones
 
