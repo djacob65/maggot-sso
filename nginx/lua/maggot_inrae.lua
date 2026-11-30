@@ -39,13 +39,13 @@ function _M.authenticate()
          scope = oidc.scope,
          access_token_expires_leeway = 1800,
          renew_access_token_on_expiry = false,
-         redirect_uri_scheme = oidc.redirect_uri_scheme²,
+         redirect_uri_scheme = oidc.redirect_uri_scheme,
          logout_path = oidc.logout_path,
          revoke_tokens_on_logout = true,
-         redirect_after_logout_uri = oidc.redirect_after_logout_uri²,
+         redirect_after_logout_uri = oidc.redirect_after_logout_uri,
          redirect_after_logout_with_id_token_hint = false,
          session_contents = {id_token=true, access_token=true},
-         session_store = shared_dict_session_store("session_cache_realm2"),
+         session_store = shared_dict_session_store("session_cache_realm1"),
          ssl_verify = "no"
       }
       -- ngx.DEBUG = ngx.STDERR
