@@ -57,7 +57,6 @@ NGINX_PORT=443
 # NGINX configuration file
 #NGINX_CONF=nginx.conf
 NGINX_CONF=nginx_ssl.conf 
-#NGINX_CONF=nginx_ssl_inrae.conf 
 
 # Postgres
 PG_IMAGE=postgres-image
@@ -74,7 +73,7 @@ KC_PORT=8443
 
 * You need to also edit the [keycloak.env](keycloak/keycloak.env) file, then change passwords :
 
-```shell
+```bash
 KC_DB_USERNAME=keycloak
 KC_DB_PASSWORD=kcpass01
 KEYCLOAK_ADMIN=admin
@@ -82,7 +81,7 @@ KEYCLOAK_ADMIN_PASSWORD=adminpass
 ```
 
 * For a secure environment (SSL), you need to specify the domain name in the [keycloak_ssl.env](keycloak/keycloak_ssl.env)
-```shell
+```bash
 KC_HOSTNAME=mydomain.fr
 ```
 
@@ -91,11 +90,13 @@ KC_HOSTNAME=mydomain.fr
 
 * For a secure environment (SSL), You must have up-to-date SSL certificates. Therefore, we recommend using the certificates provided by [Let's Encrypt](https://letsencrypt.org/) and using the [getssl](https://github.com/srvrco/getssl) tool. See the corresponding [README](getssl/README.md) file.
 
-* You must be careful that the network name ('my-net') is the same as the one defined in Maggot's [run and/or local.conf files.](https://github.com/inrae/pgd-mmdt/blob/main/run).
+* You must be careful that the network name (**_my-net_**) is the same as the one defined in Maggot's [run and/or local.conf files.](https://github.com/inrae/pgd-mmdt/blob/main/run).
 
-* The server 'mmdt-web' in the nginx configuration file must be equal to the WEB_CONTAINER parameter defined in Maggot's [run and/or local.conf files.](https://github.com/inrae/pgd-mmdt/blob/main/run).
+* The server **_mmdt-web_** in the nginx configuration file must be equal to the WEB_CONTAINER parameter defined in Maggot's [run and/or local.conf files.](https://github.com/inrae/pgd-mmdt/blob/main/run).
 
 * In case Maggot must be accessible from outside of your network (internet), you must ensure that the application web port (80 or 443) as well as the keycloak web port (8080 or 8443) are open and accessible beyond the various firewalls, starting with the one that is possibly installed on the host machine.
+
+* In the Maggot application, you must set **_SSO=1_** in the [run and/or local.conf files.](https://github.com/inrae/pgd-mmdt/blob/main/run).
 
 * You must first start the Maggot application and also any other applications referenced into the nginx configuration file, then start the SSO layer (see below) to access the keycloak interface (e.g http://10.0.0.106:8080 or https://mydomain.fr:8443). Once the different elements are configured, the settings in the run file and in the nginx configuration file must be modified to match those entered in Keycloak. A restart of the SSO layer will therefore be necessary to take the new settings into account.
 

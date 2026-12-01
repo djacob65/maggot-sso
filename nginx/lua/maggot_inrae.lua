@@ -4,14 +4,14 @@ local cjson = require "cjson"
 local resty_openidc = require "resty.openidc"
 
 local oidc = {
-   redirect_uri = "https://wapnmr.fr/maggot/redirect_uri",
+   redirect_uri = "https://mydomain.fr/maggot/redirect_uri",
    discovery = "https://authentification.preproduction.inrae.fr/.well-known/openid-configuration",
-   client_id = "MAGGOT-TEST-WAPNMR",
+   redirect_after_logout_uri = "https://authentification.preproduction.inrae.fr/oauth2/logout?client_id=MAGGOT-PREPROD",
+   client_id = "MAGGOT-PREPROD",
    client_secret = "ee7856785678fjdkfjsdkfjsdklfjsdklfjsdklfjkvnsdkfjzeijdkvhjsdjkfsdkfjkds",
    scope = "openid profile email supannEntiteAffectation",
    redirect_uri_scheme = "https",
    logout_path = "/maggot/logout",
-   redirect_after_logout_uri = "https://authentification.preproduction.inrae.fr/oauth2/logout?client_id=MAGGOT-TEST-WAPNMR",
    ip_name = "INRAE_PREPROD"
 }
 

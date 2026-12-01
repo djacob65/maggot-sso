@@ -13,7 +13,6 @@ NGINX_PORT=443
 # NGINX configuration files
 #NGINX_CONF=nginx.conf
 NGINX_CONF=nginx_ssl.conf 
-#NGINX_CONF=nginx_ssl_inrae.conf 
 
 # Postgres
 PG_IMAGE=postgres-image
